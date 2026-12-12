@@ -2,6 +2,7 @@ import { CalendarDays, Check, Leaf, LogOut, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { api } from '../api/client.js';
+import { appDateString } from '../api/date.js';
 import HabitCard from '../components/HabitCard.jsx';
 import NewHabitForm from '../components/NewHabitForm.jsx';
 import Toast from '../components/Toast.jsx';
@@ -28,7 +29,7 @@ export default function Dashboard() {
 
   async function toggle(habit) {
     const wasDone = habit.doneToday;
-    const currentDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    const currentDate = appDateString();
     setBusyIds((ids) => [...ids, habit._id]);
     setHabits((items) => items.map((item) => item._id === habit._id ? { ...item, doneToday: !wasDone, currentStreak: Math.max(0, item.currentStreak + (wasDone ? -1 : 1)) } : item));
     try {
