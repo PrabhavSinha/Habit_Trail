@@ -63,7 +63,7 @@ Responses use `{ "success": true, "data": ... }` or `{ "success": false, "messag
 
 ## Setup and run
 
-Requirements: Node.js 20.19+ and a MongoDB instance (local MongoDB or MongoDB Atlas).
+Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB instance (local MongoDB or MongoDB Atlas).
 
 1. Install dependencies from the repository root:
 
