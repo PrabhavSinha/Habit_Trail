@@ -15,6 +15,14 @@ The project is deliberately scoped to a complete two-day assessment build: authe
 - Use a responsive dashboard with loading/empty states, optimistic check-ins with rollback, toast errors, and a delete confirmation.
 - Validate inputs, check resource ownership on every private query, and return consistent JSON errors.
 
+## Screenshot
+
+The login screen and dashboard below show the main reviewer flow. The dashboard uses a two-habit demo account with one check-in completed.
+
+![HabitTrail login screen](docs/screenshots/login.jpg)
+
+![HabitTrail dashboard showing daily progress and habit check-ins](docs/screenshots/dashboard.jpg)
+
 ## Technology and architecture
 
 - **MongoDB + Mongoose** for persistence and indexes
@@ -63,7 +71,7 @@ Responses use `{ "success": true, "data": ... }` or `{ "success": false, "messag
 
 ## Setup and run
 
-Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB instance (local MongoDB or MongoDB Atlas).
+Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB instance. You can use MongoDB locally or create your own MongoDB Atlas database.
 
 1. Install dependencies from the repository root:
 
@@ -71,7 +79,7 @@ Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB insta
    npm run install:all
    ```
 
-2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` to your local or Atlas connection string and replace `JWT_SECRET` with a long random secret. **Never commit a real MongoDB URI or secret.**
+2. Copy `server/.env.example` to `server/.env`. Set `MONGODB_URI` to your local MongoDB connection string or your own Atlas connection string, and replace `JWT_SECRET` with a long random secret. The repository does not include a database URI or credentials; `.env` is git-ignored. **Never commit a real MongoDB URI or secret.**
 
 3. Start the API and client together:
 
@@ -81,7 +89,18 @@ Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB insta
 
 4. Open [http://localhost:5173](http://localhost:5173). The API listens on [http://localhost:5000](http://localhost:5000), and its health endpoint is [http://localhost:5000/api/health](http://localhost:5000/api/health).
 
-To run either part separately, use `npm run dev --prefix server` or `npm run dev --prefix client`. The client defaults to `http://localhost:5000/api`; set `VITE_API_URL` in `client/.env.local` to use a different API origin.
+During local development, Vite proxies `/api` requests to the Express server. In production, Express serves the built React client and API from the same origin. If you host the client separately, set `VITE_API_URL` at build time to the API base URL, such as `https://your-api.example.com/api`.
+
+### Deploy a reviewer demo
+
+The repository includes a Render Blueprint for a single web service that serves both the React client and Express API. MongoDB remains a separate managed database, so create a MongoDB Atlas database and keep its connection string private.
+
+1. Push the repository to GitHub.
+2. In Render, create a new Blueprint and select this repository. Render reads `render.yaml`, builds the client, and starts the API.
+3. When prompted, provide `MONGODB_URI` from your Atlas database. Render generates `JWT_SECRET`; do not put either value in the repository.
+4. After deployment, open the service URL, register a demo account, and use the live app. Check `https://<your-service>.onrender.com/api/health` if you want to confirm the API is up.
+
+The deployment uses Render's free web-service plan for a low-cost assessment demo. Confirm the plan's current limits and availability in Render before deploying. If you prefer, reviewers can run the app locally by following the setup steps above.
 
 ## Test and build
 
@@ -102,7 +121,7 @@ The API integration suite starts an isolated MongoDB with `mongodb-memory-server
 
 ## Code0 development log
 
-The Code0 VS Code extension (`frigga.code0`) is installed and was opened in this workspace. Its review request could not run because Code0 reports that OpenRouter is not connected and the available Claude, Codex, Copilot, and Cursor CLIs are not installed. The extension returned no code feedback, so there are no Code0-generated changes or review findings to claim. This is an environment blocker to resolve before submission; see [`ai-log.md`](ai-log.md) for the exact attempt and what was independently verified here.
+CodeZero was used for four read-only activities: application correctness, Mongoose schema/index design, production deployment flow, and validation/test coverage. I checked the findings against the source, addressed verified gaps, and recorded the prompts, conclusions, and independent checks in [`ai-log.md`](ai-log.md). Failed attempts are not counted as completed activities.
 
 ## Intentionally out of scope
 
@@ -123,7 +142,7 @@ The Code0 VS Code extension (`frigga.code0`) is installed and was opened in this
 - Streaks are computed from logs on each habit-list read. This avoids stale counters but can cost more as history grows.
 - There is no password reset, email verification, refresh token, or server-side token revocation; the JWT expires after seven days.
 - The app has no rate limiting, frontend automated tests, Docker setup, or CI pipeline.
-- Production hosting and a public live demo are not configured in this repository.
+- A public live demo still needs an Atlas database URI and a completed Render deployment.
 
 ## Roadmap
 
