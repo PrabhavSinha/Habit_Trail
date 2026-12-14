@@ -3,7 +3,7 @@ services:
     name: habittrail
     runtime: node
     plan: free
-    buildCommand: npm run install:all && npm run build
+    buildCommand: npm install --include=dev && npm install --prefix server --include=dev && npm install --prefix client --include=dev && npm run build
     startCommand: npm run start --prefix server
     healthCheckPath: /api/health
     envVars:
