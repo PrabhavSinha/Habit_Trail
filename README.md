@@ -2,6 +2,10 @@
 
 HabitTrail is a small daily habit tracker for people who want to keep a few everyday promises visible and build consistency one day at a time.
 
+## Live demo
+
+Try HabitTrail at **[habittrail.onrender.com](https://habittrail.onrender.com)**. Register your own account to explore the dashboard, add habits, and check them off. The demo runs on Render's free web-service plan and may take about a minute to wake after a period without traffic.
+
 ## Scope and time-box
 
 The project is deliberately scoped to a complete two-day assessment build: authentication, daily habit CRUD, check-ins, streaks, a focused dashboard, and backend tests. The goal is a finished and explainable core rather than a broad feature set.
@@ -91,16 +95,16 @@ Requirements: Node.js 22.12+ (use Node 22.12+, 24.x, or 26+) and a MongoDB insta
 
 During local development, Vite proxies `/api` requests to the Express server. In production, Express serves the built React client and API from the same origin. If you host the client separately, set `VITE_API_URL` at build time to the API base URL, such as `https://your-api.example.com/api`.
 
-### Deploy a reviewer demo
+### Deployment setup
 
-The repository includes a Render Blueprint for a single web service that serves both the React client and Express API. MongoDB remains a separate managed database, so create a MongoDB Atlas database and keep its connection string private.
+The live demo uses the Render Blueprint in this repository for a single web service that serves both the React client and Express API. MongoDB is hosted separately on Atlas. To deploy your own instance:
 
-1. Push the repository to GitHub.
-2. In Render, create a new Blueprint and select this repository. Render reads `render.yaml`, builds the client, and starts the API.
-3. When prompted, provide `MONGODB_URI` from your Atlas database. Render generates `JWT_SECRET`; do not put either value in the repository.
-4. After deployment, open the service URL, register a demo account, and use the live app. Check `https://<your-service>.onrender.com/api/health` if you want to confirm the API is up.
+1. Create a MongoDB Atlas database and a database user with access to the app database.
+2. In Render, create a Blueprint from this repository. Render reads `render.yaml`, builds the client, and starts the API.
+3. Provide `MONGODB_URI` through Render's private environment settings. Render generates `JWT_SECRET`; never put either value in the repository.
+4. Open your service URL and register an account. Check `https://<your-service>.onrender.com/api/health` to confirm the API is up.
 
-The deployment uses Render's free web-service plan for a low-cost assessment demo. Confirm the plan's current limits and availability in Render before deploying. If you prefer, reviewers can run the app locally by following the setup steps above.
+The current demo uses Render's free web-service plan. Free services can sleep after inactivity, so the first request after a quiet period may take about a minute. If needed, reviewers can run the app locally by following the setup steps above.
 
 ## Test and build
 
@@ -142,7 +146,7 @@ CodeZero was used for four read-only activities: application correctness, Mongoo
 - Streaks are computed from logs on each habit-list read. This avoids stale counters but can cost more as history grows.
 - There is no password reset, email verification, refresh token, or server-side token revocation; the JWT expires after seven days.
 - The app has no rate limiting, frontend automated tests, Docker setup, or CI pipeline.
-- A public live demo still needs an Atlas database URI and a completed Render deployment.
+- The hosted demo can sleep after inactivity on Render's free plan; the app and MongoDB data are hosted separately.
 
 ## Roadmap
 
